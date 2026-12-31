@@ -10,7 +10,7 @@ let shouldReset = false
 
 allButtons.forEach(button => button.addEventListener("click", (e) => {
     operate(e.target.textContent)
-    console.log(`currentValue: ${currentValue}, oldValue: ${oldValue}, operator: ${operator}`)
+    // console.log(`currentValue: ${currentValue}, oldValue: ${oldValue}, operator: ${operator}`)
 }))
 
 
@@ -44,7 +44,7 @@ function operate(input) {
  
     if(input === "=") {
         calculate()
-        
+        return
     }
 
     if(input === "clr") {
@@ -54,9 +54,9 @@ function operate(input) {
         result = ""
         display.textContent = ""
         shouldReset = false
+        return
     }
-
-     
+   
 }
 
 function calculate() {
