@@ -5,3 +5,49 @@
 body {
     font-family: "JetBrains Mono", monospace, sans-serif;
 }
+
+.calc-container {
+    width: 300px;
+    height: 450px;
+    background-color: rgb(41, 41, 41);
+    border-radius: 20px;
+    margin: 50px auto;
+    padding: 10px;
+}
+
+.display {
+    color: whitesmoke;
+    font-size: 2rem;
+    display: block;
+    padding: 10px 0;
+    text-align: right;
+
+}
+
+.button-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    margin: 40px 0;
+}
+
+.button-row {
+
+}
+
+
+button {
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: gray;
+    font-family: inherit;
+    font-size: 1.5rem;
+}
+
+button:nth-of-type(4),
+.color {
+    background-color: orange;
+}
