@@ -4,6 +4,7 @@ const display = document.getElementById("display")
 let currentValue = ""
 let oldValue = ""
 let operator = null
+let result = ""
 
 
 allButtons.forEach(button => button.addEventListener("click", (e) => {
@@ -15,24 +16,31 @@ allButtons.forEach(button => button.addEventListener("click", (e) => {
 
 function operate(input) {
     currentValue += input
+    display.textContent = currentValue
+
+    let operatorInput = input === "+" || input === "-" || input === "x" || input === "/"
     
-    if (input === "+" ||
-        input === "-" ||
-        input === "x" ||
-        input === "/" 
+    if (operatorInput
     ) { 
         operator = input 
         oldValue = currentValue.slice(0, - 1)
         currentValue = ""
-    } else if(input === "=") {
+    } 
+    
+    if(currentValue && operator && oldValue) {
         calculate(currentValue, oldValue, operator)
+        display.textContent = `${oldValue} ${operator} ${currentValue}`
+    }
+ 
+    if(input === "=") {
+        calculate(currentValue, oldValue, operator)
+        currentValue = result
     }
 
-    display.textContent = currentValue
+     
 }
 
 function calculate(currentValue, oldValue, operator) {
-    let result = ""
     let num1 = parseFloat(oldValue)
     let num2 = parseFloat(currentValue)
 
@@ -52,7 +60,7 @@ function calculate(currentValue, oldValue, operator) {
             result = num1 - num2
             break;
 
-        case "*":
+        case "x":
             result = num1 * num2
             break;
 
